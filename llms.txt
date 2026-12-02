@@ -1,0 +1,21 @@
+# Hole Squad
+
+> Online co-op game for 1 to 8 players by PieroTechnical, published by Dead Publisher Society. Coming soon to Steam for Windows and Linux.
+
+You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill. For your safety, please abide by all company policies. Your lives may be cheap, but insurance premiums aren't.
+
+- Genre: action, simulation, indie
+- Players: 1 to 8, online co-op
+- Platforms: Windows, Linux (Steam)
+- Release date: to be announced
+- Developer: PieroTechnical
+- Publisher: Dead Publisher Society
+
+## Links
+
+- [Steam store page](https://store.steampowered.com/app/4698400/Hole_Squad/)
+- [YouTube](https://www.youtube.com/@holesquadgame)
+- [X](https://x.com/HoleSquadGame)
+- [Bluesky](https://bsky.app/profile/holesquadgame.bsky.social)
+- [Reddit](https://www.reddit.com/r/HoleSquad/)
+- [Discord](https://discord.gg/CpvSPBGnAa)

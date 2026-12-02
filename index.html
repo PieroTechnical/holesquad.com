@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hole Squad | Co-op digging for 1 to 8 players | Wishlist on Steam</title>
+<meta name="description" content="You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill. Online co-op for 1 to 8 players, coming to Steam on Windows and Linux.">
+<link rel="canonical" href="https://holesquad.com/">
+<meta name="theme-color" content="#1C1629">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hole Squad">
+<meta property="og:title" content="Hole Squad">
+<meta property="og:description" content="You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill.">
+<meta property="og:url" content="https://holesquad.com/">
+<meta property="og:image" content="https://holesquad.com/assets/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hole Squad key art: a crew of astronauts falling into a toothed hole, one astronaut smiling in the foreground">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@HoleSquadGame">
+
+<link rel="preload" href="/assets/fonts/Quantico-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" as="image" href="/assets/keyart-1280.webp" imagesrcset="/assets/keyart-1280.webp 1280w, /assets/keyart-2400.webp 2400w" imagesizes="100vw">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "@id": "https://holesquad.com/#game",
+      "name": "Hole Squad",
+      "url": "https://holesquad.com/",
+      "description": "You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill. For your safety, please abide by all company policies. Your lives may be cheap, but insurance premiums aren't.",
+      "image": "https://holesquad.com/assets/og-1200x630.jpg",
+      "genre": ["Action", "Simulation", "Indie"],
+      "playMode": ["CoOp", "MultiPlayer", "SinglePlayer"],
+      "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 8 },
+      "gamePlatform": ["Windows", "Linux"],
+      "operatingSystem": "Windows, Linux",
+      "applicationCategory": "Game",
+      "inLanguage": "en",
+      "author": { "@id": "https://holesquad.com/#developer" },
+      "publisher": { "@id": "https://holesquad.com/#publisher" },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://store.steampowered.com/app/4698400/Hole_Squad/",
+        "availability": "https://schema.org/PreOrder",
+        "seller": { "@type": "Organization", "name": "Steam" }
+      },
+      "sameAs": [
+        "https://store.steampowered.com/app/4698400/Hole_Squad/",
+        "https://x.com/HoleSquadGame",
+        "https://bsky.app/profile/holesquadgame.bsky.social",
+        "https://www.youtube.com/@holesquadgame",
+        "https://www.reddit.com/r/HoleSquad/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://holesquad.com/#developer",
+      "name": "PieroTechnical",
+      "url": "https://pierotechnical.com/"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://holesquad.com/#publisher",
+      "name": "Dead Publisher Society",
+      "sameAs": [
+        "https://x.com/D3dPublisher",
+        "https://bsky.app/profile/d3dpublisher.bsky.social",
+        "https://www.youtube.com/@D3dPublisher"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://holesquad.com/#site",
+      "url": "https://holesquad.com/",
+      "name": "Hole Squad",
+      "about": { "@id": "https://holesquad.com/#game" }
+    }
+  ]
+}
+</script>
+
+<style>
+@font-face {
+  font-family: "Quantico";
+  src: url("/assets/fonts/Quantico-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --hole: #1C1629;
+  --dusk: #372E44;
+  --ore: #D7825F;
+  --rust: #9A6056;
+  --teal: #608D7D;
+  --glow: #E1BAF4;
+  --cream: #FDF2D6;
+  --ink: #0F0B17;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--hole); }
+
+body {
+  margin: 0;
+  color: var(--cream);
+  font: 400 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+.label, .btn, .facts, button {
+  font-family: "Quantico", system-ui, sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Art */
+.art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 55vh;
+  min-height: 340px;
+  width: 100%;
+  overflow: hidden;
+}
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 35%;
+}
+.art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 18%;
+  background: linear-gradient(to bottom, rgba(28, 22, 41, 0), var(--hole));
+  pointer-events: none;
+}
+
+h1 {
+  position: absolute;
+  z-index: 1;
+  left: max(clamp(16px, 4vw, 64px), calc((100vw - 1080px) / 2 + 64px));
+  bottom: clamp(12px, 3vw, 40px);
+  margin: 0;
+  width: clamp(200px, 30vw, 440px);
+  line-height: 0;
+}
+h1 img { width: 100%; height: auto; }
+
+/* Content */
+.content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 64px) 32px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.pitch p {
+  margin: 0 0 14px;
+  font-size: clamp(18px, 1.6vw, 21px);
+  max-width: 34em;
+}
+.pitch p + p { color: #cdbfd6; }
+
+.facts {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 13px;
+  color: var(--glow);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  font-size: 15px;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.btn-steam { background: var(--cream); color: var(--ink); }
+.btn-trailer { background: var(--ore); color: var(--ink); }
+
+/* Signup */
+.signup {
+  background: var(--dusk);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  padding: 22px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.signup label {
+  display: block;
+  font-size: 16px;
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+.signup .row { display: flex; gap: 8px; }
+.signup input[type=email] {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+.signup input[type=email]:focus { outline: 3px solid var(--ore); outline-offset: 1px; }
+.signup button {
+  padding: 12px 18px;
+  font-size: 15px;
+  background: var(--teal);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.signup button:hover { background: #6fa08e; }
+.signup .status { margin: 12px 0 0; min-height: 1.5em; font-size: 15px; color: var(--glow); }
+.signup .trap { position: absolute; left: -9999px; }
+
+/* Socials */
+nav { grid-column: 1 / -1; }
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 20px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--dusk);
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+  color: var(--cream);
+  background: var(--dusk);
+}
+.socials a:hover { background: var(--ore); color: var(--ink); }
+.socials svg { width: 20px; height: 20px; fill: currentColor; }
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 4vw, 64px) 32px;
+  font-size: 13px;
+  color: #8f84a0;
+}
+footer a { color: #b5aac4; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 3px solid var(--ore); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .art { aspect-ratio: 4 / 3.4; max-height: none; min-height: 0; }
+  .art img { object-position: 28% 40%; }
+  h1 { width: 62vw; }
+  .content { grid-template-columns: 1fr; }
+  .actions .btn { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="art">
+  <picture>
+    <source type="image/webp" srcset="/assets/keyart-1280.webp 1280w, /assets/keyart-2400.webp 2400w" sizes="100vw">
+    <img src="/assets/keyart-1600.jpg" width="1600" height="900" alt="A crew of astronauts falling into a huge hole ringed with teeth, while one astronaut smiles in the foreground" fetchpriority="high">
+  </picture>
+  <h1><img src="/assets/logo.webp" width="720" height="328" alt="Hole Squad"></h1>
+</header>
+
+<main class="content">
+  <section class="pitch" aria-label="About the game">
+    <p>You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill.</p>
+    <p>For your safety, please abide by all company policies. Your lives may be cheap, but insurance premiums aren't.</p>
+
+    <div class="actions">
+      <a class="btn btn-steam" href="https://store.steampowered.com/app/4698400/Hole_Squad/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+        Wishlist on Steam
+      </a>
+      <!-- TRAILER: put the YouTube trailer link in href -->
+      <a class="btn btn-trailer" href="https://www.youtube.com/@holesquadgame">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        Watch the trailer
+      </a>
+    </div>
+
+    <ul class="facts">
+      <li>Online co-op</li>
+      <li>1 to 8 players</li>
+      <li>Windows and Linux</li>
+      <li>Coming soon to Steam</li>
+    </ul>
+  </section>
+
+  <form class="signup" id="signup" data-relay="" novalidate>
+    <label class="label" for="email">Sign up for news about upcoming playtests</label>
+    <div class="row">
+      <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com">
+      <button type="submit">Sign up</button>
+    </div>
+    <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <nav aria-label="Hole Squad elsewhere">
+    <ul class="socials">
+      <li><a href="https://discord.gg/CpvSPBGnAa" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li>
+      <li><a href="https://x.com/HoleSquadGame" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+      <li><a href="https://bsky.app/profile/holesquadgame.bsky.social" aria-label="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@holesquadgame" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+      <li><a href="https://www.reddit.com/r/HoleSquad/" aria-label="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg></a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer>
+  Hole Squad by <a href="https://pierotechnical.com/">PieroTechnical</a>, published by Dead Publisher Society.
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById("signup");
+  var status = form.querySelector(".status");
+  var button = form.querySelector("button");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    if (!form.email.checkValidity() || !email) {
+      status.textContent = "That email doesn't look right.";
+      form.email.focus();
+      return;
+    }
+    if (!form.dataset.relay) {
+      status.textContent = "Sign-ups open soon.";
+      return;
+    }
+    button.disabled = true;
+    status.textContent = "";
+    fetch(form.dataset.relay, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, website: form.website.value })
+    })
+      .then(function (r) {
+        if (r.ok) {
+          form.reset();
+          status.textContent = "You're on the list.";
+        } else if (r.status === 429) {
+          status.textContent = "Give it a minute and try again.";
+        } else {
+          status.textContent = "That didn't go through. Try again?";
+        }
+      })
+      .catch(function () { status.textContent = "That didn't go through. Try again?"; })
+      .finally(function () { button.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
