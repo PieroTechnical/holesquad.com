@@ -191,16 +191,17 @@ a { color: inherit; }
   left: 50%;
   display: grid;
   place-items: center;
-  width: clamp(48px, 6vw, 72px);
+  width: clamp(44px, 4.5vw, 64px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  border: 2px solid var(--cream);
-  border-radius: 50%;
-  background: rgba(28, 22, 41, .55);
-  transition: background .12s;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--cream);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .08s, box-shadow .08s;
 }
-.play-icon svg { width: 46%; height: 46%; fill: var(--cream); }
-.cover:hover .play-icon { background: rgba(28, 22, 41, .8); }
+.play-icon svg { width: 55%; height: 55%; fill: var(--ore); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.cover:hover .play-icon { transform: translate(calc(-50% - 1px), calc(-50% - 1px)); box-shadow: 4px 4px 0 var(--ink); }
 
 .cta {
   position: absolute;
@@ -402,7 +403,7 @@ footer a { color: #b5aac4; }
 
 <main class="content">
   <section class="pitch" aria-label="About the game">
-    <iframe class="steam-widget" src="https://store.steampowered.com/widget/4698400/" title="Hole Squad on Steam" width="646" height="190" loading="lazy"></iframe>
+    <iframe class="steam-widget" src="https://store.steampowered.com/widget/4698400/?t=Please%20wishlist%20the%20game%20on%20Steam%20and%20share%20it%20with%20your%20friends%2C%20you%20have%20no%20idea%20how%20much%20it%20helps!%0A%0AFor%20your%20safety%2C%20please%20abide%20by%20all%20company%20policies." title="Hole Squad on Steam" width="646" height="190" loading="lazy"></iframe>
     <p>You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill.</p>
     <p>For your safety, please abide by all company policies. We invite you to refrain from any activities that may lead to permanent injury or death. Any increase to insurance premiums as a result of such activities will be subtracted from your pay upon the conclusion of your current work order.</p>
 
