@@ -23,7 +23,7 @@
 <meta name="twitter:site" content="@HoleSquadGame">
 
 <link rel="preload" href="/assets/fonts/Quantico-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" as="image" href="/assets/keyart-1280.webp" imagesrcset="/assets/keyart-1280.webp 1280w, /assets/keyart-2400.webp 2400w" imagesizes="100vw">
+<link rel="preload" as="image" href="/assets/keyart-1280.webp" imagesrcset="/assets/keyart-1280.webp 1280w, /assets/keyart-2400.webp 2400w" imagesizes="(max-width: 1400px) 100vw, 1400px">
 
 <script type="application/ld+json">
 {
@@ -45,6 +45,7 @@
       "inLanguage": "en",
       "author": { "@id": "https://holesquad.com/#developer" },
       "publisher": { "@id": "https://holesquad.com/#publisher" },
+      "trailer": { "@id": "https://holesquad.com/#trailer" },
       "offers": {
         "@type": "Offer",
         "url": "https://store.steampowered.com/app/4698400/Hole_Squad/",
@@ -74,6 +75,17 @@
         "https://bsky.app/profile/d3dpublisher.bsky.social",
         "https://www.youtube.com/@D3dPublisher"
       ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://holesquad.com/#trailer",
+      "name": "Hole Squad trailer",
+      "description": "You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill.",
+      "thumbnailUrl": "https://holesquad.com/assets/og-1200x630.jpg",
+      "uploadDate": "2026-12-02",
+      "duration": "PT46S",
+      "contentUrl": "https://holesquad.com/assets/trailer.mp4",
+      "embedUrl": "https://holesquad.com/#trailer"
     },
     {
       "@type": "WebSite",
@@ -125,41 +137,79 @@ a { color: inherit; }
   letter-spacing: 0.06em;
 }
 
-/* Art */
-.art {
+/* Trailer */
+.hero {
   position: relative;
-  aspect-ratio: 16 / 9;
-  max-height: 55vh;
-  min-height: 340px;
-  width: 100%;
-  overflow: hidden;
+  background: var(--hole);
 }
-.art img {
+.stage {
+  position: relative;
+  width: min(100%, calc(72vh * 16 / 9));
+  min-width: min(100%, 560px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+}
+.stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: #000;
+  color: var(--cream);
+}
+.cover picture img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 40% 35%;
 }
-.art::after {
+.cover::after {
   content: "";
   position: absolute;
-  inset: auto 0 0 0;
-  height: 18%;
-  background: linear-gradient(to bottom, rgba(28, 22, 41, 0), var(--hole));
-  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 22, 41, .55), rgba(28, 22, 41, 0) 45%);
 }
+.play {
+  position: absolute;
+  z-index: 2;
+  right: clamp(16px, 4vw, 56px);
+  bottom: clamp(16px, 4vw, 48px);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px 12px 14px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 15px;
+}
+.play svg { width: 28px; height: 28px; fill: var(--ore); stroke: var(--ink); stroke-width: 1.5; }
+.cover:hover .play { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.hero.playing .cover { display: none; }
 
 h1 {
   position: absolute;
-  z-index: 1;
-  left: max(clamp(16px, 4vw, 64px), calc((100vw - 1080px) / 2 + 64px));
+  z-index: 2;
+  left: clamp(16px, 4vw, 56px);
   bottom: clamp(12px, 3vw, 40px);
   margin: 0;
-  width: clamp(220px, 30vw, 460px);
+  width: clamp(180px, 30%, 440px);
   line-height: 0;
+  pointer-events: none;
 }
 h1 img { width: 100%; height: auto; }
+.hero.playing h1 { display: none; }
 
 /* Content */
 .content {
@@ -295,9 +345,9 @@ footer a { color: #b5aac4; }
 :focus-visible { outline: 3px solid var(--ore); outline-offset: 2px; }
 
 @media (max-width: 760px) {
-  .art { aspect-ratio: 4 / 3.4; max-height: none; min-height: 0; }
-  .art img { object-position: 28% 40%; }
-  h1 { width: 62vw; }
+  .play { right: 12px; bottom: 12px; padding: 8px 12px 8px 10px; font-size: 13px; }
+  .play svg { width: 22px; height: 22px; }
+  h1 { width: 42%; }
   .content { grid-template-columns: 1fr; }
   .actions .btn { flex: 1 1 auto; justify-content: center; }
 }
@@ -309,12 +359,18 @@ footer a { color: #b5aac4; }
 </head>
 <body>
 
-<header class="art">
-  <picture>
-    <source type="image/webp" srcset="/assets/keyart-1280.webp 1280w, /assets/keyart-2400.webp 2400w" sizes="100vw">
-    <img src="/assets/keyart-1600.jpg" width="1600" height="900" alt="A crew of astronauts falling into a huge hole ringed with teeth, while one astronaut smiles in the foreground" fetchpriority="high">
-  </picture>
-  <h1><img src="/assets/logo.webp" width="800" height="422" alt="Hole Squad"></h1>
+<header class="hero" id="trailer">
+  <div class="stage">
+    <video id="trailer-video" src="/assets/trailer.mp4" preload="none" playsinline controls poster="/assets/keyart-1600.jpg" aria-label="Hole Squad trailer"></video>
+    <button class="cover" type="button" aria-label="Play the Hole Squad trailer">
+      <picture>
+        <source type="image/webp" srcset="/assets/keyart-1280.webp 1280w, /assets/keyart-2400.webp 2400w" sizes="(max-width: 1400px) 100vw, 1400px">
+        <img src="/assets/keyart-1600.jpg" width="1600" height="900" alt="A crew of astronauts falling into a huge hole ringed with teeth, while one astronaut smiles in the foreground" fetchpriority="high">
+      </picture>
+      <span class="play label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l15-8.5z"/></svg>Watch the trailer</span>
+    </button>
+    <h1><img src="/assets/logo.webp" width="800" height="422" alt="Hole Squad"></h1>
+  </div>
 </header>
 
 <main class="content">
@@ -327,8 +383,7 @@ footer a { color: #b5aac4; }
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
         Wishlist on Steam
       </a>
-      <!-- TRAILER: put the YouTube trailer link in href -->
-      <a class="btn btn-trailer" href="https://www.youtube.com/@holesquadgame">
+      <a class="btn btn-trailer" href="#trailer" data-play>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
         Watch the trailer
       </a>
@@ -369,6 +424,20 @@ footer a { color: #b5aac4; }
 
 <script>
 (function () {
+  var hero = document.getElementById("trailer");
+  var video = document.getElementById("trailer-video");
+  function play() {
+    hero.classList.add("playing");
+    video.play();
+  }
+  hero.querySelector(".cover").addEventListener("click", play);
+  document.querySelector("[data-play]").addEventListener("click", function (e) {
+    e.preventDefault();
+    hero.scrollIntoView({ behavior: "smooth" });
+    play();
+  });
+  video.addEventListener("ended", function () { hero.classList.remove("playing"); });
+
   var form = document.getElementById("signup");
   var status = form.querySelector(".status");
   var button = form.querySelector("button");
