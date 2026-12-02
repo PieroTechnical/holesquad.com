@@ -252,11 +252,16 @@ h1 img { width: 100%; height: auto; }
   width: var(--column-w);
   margin: 0 auto;
   padding: clamp(24px, 4vw, 48px) 0 32px;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: clamp(28px, 5vw, 72px);
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(28px, 5vw, 72px) clamp(24px, 3vw, 48px);
+  align-items: flex-start;
 }
+/* The pitch never narrows below the Steam widget's 646px (+ frame) while the
+   sign-up sits beside it: the sign-up wraps underneath first, so zooming in
+   keeps the two at the same scale. */
+.pitch { flex: 1.4 1 650px; min-width: 0; }
+.signup { flex: 1 1 320px; min-width: 0; }
 
 .pitch p {
   margin: 0 0 14px;
@@ -317,7 +322,8 @@ h1 img { width: 100%; height: auto; }
   background: var(--dusk);
   border: 2px solid var(--ink);
   border-radius: 3px;
-  padding: 22px;
+  position: relative;
+  padding: 22px 22px 36px; /* the bottom 36px holds the status line */
   box-shadow: 4px 4px 0 var(--ink);
 }
 .signup label {
@@ -349,11 +355,11 @@ h1 img { width: 100%; height: auto; }
   cursor: pointer;
 }
 .signup button:hover { background: #6fa08e; }
-.signup .status { margin: 12px 0 0; min-height: 1.5em; font-size: 15px; color: var(--glow); }
+.signup .status { position: absolute; left: 22px; right: 22px; bottom: 8px; margin: 0; font-size: 15px; line-height: 22px; color: var(--glow); }
 .signup .trap { position: absolute; left: -9999px; }
 
 /* Socials */
-nav { grid-column: 1 / -1; }
+nav { flex: 1 1 100%; }
 .socials {
   display: flex;
   flex-wrap: wrap;
@@ -400,7 +406,6 @@ footer a { color: #b5aac4; }
   .wishlist { padding-block: 13px; }
   .play svg, .wishlist svg { width: 22px; height: 22px; }
   h1 { width: 42%; }
-  .content { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
