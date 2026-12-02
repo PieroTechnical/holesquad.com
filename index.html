@@ -276,13 +276,30 @@ h1 img { width: 100%; height: auto; }
   color: var(--glow);
 }
 
-.steam-widget {
+/* Steam draws a 167px box and hangs its wishlist bar 20px below it.
+   The card continues Steam's gradient behind the bar and frames it like the sign-up box. */
+.steam-card {
+  margin: 0 0 26px;
+  padding-bottom: 6px;
+  background: linear-gradient(130deg, #3b4351, #282e39);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+}
+/* Below 646px Steam truncates the text, so the script renders it at 646px
+   and scales it down to fit (--s). */
+.steam-frame {
+  height: calc(190px * var(--s, 1));
+  overflow: hidden;
+}
+.steam-frame iframe {
   display: block;
-  width: 100%;
-  max-width: 646px;
+  width: calc(100% / var(--s, 1));
   height: 190px;
-  margin: 0 0 22px;
   border: 0;
+  transform: scale(var(--s, 1));
+  transform-origin: 0 0;
 }
 
 /* Signup */
@@ -403,7 +420,9 @@ footer a { color: #b5aac4; }
 
 <main class="content">
   <section class="pitch" aria-label="About the game">
-    <iframe class="steam-widget" src="https://store.steampowered.com/widget/4698400/?t=Please%20wishlist%20the%20game%20on%20Steam%20and%20share%20it%20with%20your%20friends%2C%20you%20have%20no%20idea%20how%20much%20it%20helps!%0A%0AFor%20your%20safety%2C%20please%20abide%20by%20all%20company%20policies." title="Hole Squad on Steam" width="646" height="190" loading="lazy"></iframe>
+    <div class="steam-card">
+      <div class="steam-frame"><iframe src="https://store.steampowered.com/widget/4698400/?t=Please%20wishlist%20the%20game%20on%20Steam%20and%20share%20it%20with%20your%20friends%2C%20you%20have%20no%20idea%20how%20much%20it%20helps!%0A%0AFor%20your%20safety%2C%20please%20abide%20by%20all%20company%20policies." title="Hole Squad on Steam" width="646" height="190" loading="lazy"></iframe></div>
+    </div>
     <p>You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill.</p>
     <p>For your safety, please abide by all company policies. We invite you to refrain from any activities that may lead to permanent injury or death. Any increase to insurance premiums as a result of such activities will be subtracted from your pay upon the conclusion of your current work order.</p>
 
@@ -451,6 +470,12 @@ footer a { color: #b5aac4; }
   hero.querySelector(".cover").addEventListener("click", play);
   hero.querySelector("[data-play]").addEventListener("click", play);
   video.addEventListener("ended", function () { hero.classList.remove("playing"); });
+
+  var steamCard = document.querySelector(".steam-card");
+  new ResizeObserver(function (entries) {
+    var width = entries[0].contentRect.width;
+    steamCard.style.setProperty("--s", Math.min(1, width / 646));
+  }).observe(steamCard);
 
   var form = document.getElementById("signup");
   var status = form.querySelector(".status");
