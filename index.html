@@ -119,6 +119,13 @@
 
 * { box-sizing: border-box; }
 
+/* The trailer sets the page width; the text below lines up with its edges,
+   keeping a gutter when the trailer runs edge to edge. */
+body {
+  --stage-w: max(min(100%, 560px), min(100%, calc(72vh * 16 / 9)));
+  --column-w: min(var(--stage-w), calc(100% - 2 * clamp(16px, 4vw, 64px)));
+}
+
 html { background: var(--hole); }
 
 body {
@@ -144,8 +151,7 @@ a { color: inherit; }
 }
 .stage {
   position: relative;
-  width: min(100%, calc(72vh * 16 / 9));
-  min-width: min(100%, 560px);
+  width: var(--stage-w);
   aspect-ratio: 16 / 9;
   margin: 0 auto;
 }
@@ -213,9 +219,9 @@ h1 img { width: 100%; height: auto; }
 
 /* Content */
 .content {
-  max-width: 1080px;
+  width: var(--column-w);
   margin: 0 auto;
-  padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 64px) 32px;
+  padding: clamp(24px, 4vw, 48px) 0 32px;
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: clamp(28px, 5vw, 72px);
@@ -329,9 +335,9 @@ nav { grid-column: 1 / -1; }
 .socials svg { width: 20px; height: 20px; fill: currentColor; }
 
 footer {
-  max-width: 1080px;
+  width: var(--column-w);
   margin: 0 auto;
-  padding: 8px clamp(16px, 4vw, 64px) 32px;
+  padding: 8px 0 32px;
   font-size: 13px;
   color: #8f84a0;
 }
