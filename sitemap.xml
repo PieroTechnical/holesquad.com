@@ -1,4 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://holesquad.com/</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://holesquad.com/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://holesquad.com/assets/keyart-1600.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/assets/logo.png</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://holesquad.com/assets/og-1200x630.jpg</video:thumbnail_loc>
+      <video:title>Hole Squad trailer</video:title>
+      <video:description>You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill.</video:description>
+      <video:content_loc>https://holesquad.com/assets/trailer.mp4</video:content_loc>
+      <video:duration>46</video:duration>
+      <video:publication_date>2026-12-02</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://holesquad.com/press/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://holesquad.com/press/art/hole-squad-key-art.png</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-01.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-02.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-03.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-04.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-05.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-06.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-07.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-08.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-09.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/screenshots/hole-squad-screenshot-10.jpg</image:loc></image:image>
+    <image:image><image:loc>https://holesquad.com/press/logos/hole-squad-logo-stacked-dark.png</image:loc></image:image>
+  </url>
 </urlset>

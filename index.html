@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hole Squad | Co-op digging for 1 to 8 players | Wishlist on Steam</title>
 <meta name="description" content="You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill. Online co-op for 1 to 8 players, coming to Steam on Windows and Linux.">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://holesquad.com/">
 <meta name="theme-color" content="#1C1629">
 <link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
@@ -92,6 +93,7 @@
       "@id": "https://holesquad.com/#site",
       "url": "https://holesquad.com/",
       "name": "Hole Squad",
+      "alternateName": "holesquad.com",
       "about": { "@id": "https://holesquad.com/#game" }
     }
   ]
@@ -137,7 +139,7 @@ body {
 
 a { color: inherit; }
 
-.label, .facts, button {
+.label, .facts, button, .about h2, .about h3 {
   font-family: "Quantico", system-ui, sans-serif;
   font-weight: 700;
   text-transform: uppercase;
@@ -246,6 +248,16 @@ h1 {
 }
 h1 img { width: 100%; height: auto; }
 .hero.playing h1 { display: none; }
+
+/* A quiet way in for press and creators, under the trailer. */
+.kit-link {
+  width: var(--column-w);
+  margin: 12px auto 0;
+  font-size: 13px;
+  text-align: right;
+}
+.kit-link a { color: #b5aac4; text-underline-offset: 3px; }
+.kit-link a:hover { color: var(--cream); }
 
 /* Content */
 .content {
@@ -380,6 +392,22 @@ nav { flex: 1 1 100%; }
 .socials a:hover { background: var(--ore); color: var(--ink); }
 .socials svg { width: 20px; height: 20px; fill: currentColor; }
 
+/* About: the studio and the publisher, as on the press page. */
+.about { flex: 1 1 100%; margin-top: clamp(8px, 2vw, 24px); }
+.about h2 {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 6px 12px 5px;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.about-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.about h3 { margin: 0 0 6px; font-size: 15px; color: var(--glow); }
+.about p { margin: 0 0 10px; }
+.about a { color: var(--glow); }
+
 footer {
   width: var(--column-w);
   margin: 0 auto;
@@ -432,6 +460,8 @@ footer a { color: #b5aac4; }
   </div>
 </header>
 
+<p class="kit-link"><a href="/press/">Press &amp; content creator kit</a></p>
+
 <main class="content">
   <div class="steam-card">
     <div class="steam-frame"><iframe src="https://store.steampowered.com/widget/4698400/?t=Please%20wishlist%20the%20game%20on%20Steam%20and%20share%20it%20with%20your%20friends%2C%20you%20have%20no%20idea%20how%20much%20it%20helps!%0A%0AFor%20your%20safety%2C%20please%20abide%20by%20all%20company%20policies." title="Hole Squad on Steam" width="646" height="190" loading="lazy"></iframe></div>
@@ -468,10 +498,26 @@ footer a { color: #b5aac4; }
       <li><a href="https://www.reddit.com/r/HoleSquad/" aria-label="Reddit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg></a></li>
     </ul>
   </nav>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <div class="about-columns">
+      <div>
+        <h3>PieroTechnical</h3>
+        <p>I make small, strange games with my friends, for you and yours.</p>
+        <p><a href="https://pierotechnical.com/">pierotechnical.com</a></p>
+      </div>
+      <div>
+        <h3>Dead Publisher Society</h3>
+        <p>Games made by people, for people. Small, strange, made by me and my friends, for you and yours.</p>
+        <p><a href="https://discord.gg/CpvSPBGnAa">Discord</a></p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  Hole Squad by <a href="https://pierotechnical.com/">PieroTechnical</a>, published by Dead Publisher Society.
+  Hole Squad by <a href="https://pierotechnical.com/">PieroTechnical</a>, published by Dead Publisher Society. <a href="/press/">Press &amp; content creator kit</a>
 </footer>
 
 <script>
