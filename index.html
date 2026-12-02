@@ -254,14 +254,15 @@ h1 img { width: 100%; height: auto; }
   padding: clamp(24px, 4vw, 48px) 0 32px;
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(28px, 5vw, 72px) clamp(24px, 3vw, 48px);
+  gap: clamp(24px, 3vw, 48px);
   align-items: flex-start;
 }
-/* The pitch never narrows below the Steam widget's 646px (+ frame) while the
-   sign-up sits beside it: the sign-up wraps underneath first, so zooming in
-   keeps the two at the same scale. */
-.pitch { flex: 1.4 1 650px; min-width: 0; }
+/* Row one: the Steam widget and the sign-up, side by side. The widget never
+   narrows below its 646px (+ frame) there: the sign-up wraps underneath
+   first, so zooming in keeps the two at the same scale. Row two: the pitch. */
+.steam-card { flex: 1.4 1 650px; min-width: 0; }
 .signup { flex: 1 1 320px; min-width: 0; }
+.pitch { flex: 1 1 100%; }
 
 .pitch p {
   margin: 0 0 14px;
@@ -285,7 +286,6 @@ h1 img { width: 100%; height: auto; }
    transparent page. The frame goes around that box only, behind the bar. */
 .steam-card {
   position: relative;
-  margin: 0 0 22px;
   padding: 2px 2px 0;
 }
 .steam-card::before {
@@ -323,7 +323,7 @@ h1 img { width: 100%; height: auto; }
   border: 2px solid var(--ink);
   border-radius: 3px;
   position: relative;
-  padding: 22px 22px 36px; /* the bottom 36px holds the status line */
+  padding: 22px 20px 36px; /* the bottom 36px holds the status line */
   box-shadow: 4px 4px 0 var(--ink);
 }
 .signup label {
@@ -336,7 +336,7 @@ h1 img { width: 100%; height: auto; }
 .signup input[type=email] {
   flex: 1;
   min-width: 0;
-  padding: 12px 14px;
+  padding: 12px;
   font: inherit;
   font-size: 16px;
   color: var(--ink);
@@ -346,7 +346,7 @@ h1 img { width: 100%; height: auto; }
 }
 .signup input[type=email]:focus { outline: 3px solid var(--ore); outline-offset: 1px; }
 .signup button {
-  padding: 12px 18px;
+  padding: 12px 14px;
   font-size: 15px;
   background: var(--teal);
   color: var(--ink);
@@ -355,7 +355,7 @@ h1 img { width: 100%; height: auto; }
   cursor: pointer;
 }
 .signup button:hover { background: #6fa08e; }
-.signup .status { position: absolute; left: 22px; right: 22px; bottom: 8px; margin: 0; font-size: 15px; line-height: 22px; color: var(--glow); }
+.signup .status { position: absolute; left: 20px; right: 20px; bottom: 8px; margin: 0; font-size: 15px; line-height: 22px; color: var(--glow); }
 .signup .trap { position: absolute; left: -9999px; }
 
 /* Socials */
@@ -434,20 +434,9 @@ footer a { color: #b5aac4; }
 </header>
 
 <main class="content">
-  <section class="pitch" aria-label="About the game">
-    <div class="steam-card">
-      <div class="steam-frame"><iframe src="https://store.steampowered.com/widget/4698400/?t=Please%20wishlist%20the%20game%20on%20Steam%20and%20share%20it%20with%20your%20friends%2C%20you%20have%20no%20idea%20how%20much%20it%20helps!%0A%0AFor%20your%20safety%2C%20please%20abide%20by%20all%20company%20policies." title="Hole Squad on Steam" width="646" height="190" loading="lazy"></iframe></div>
-    </div>
-    <p>You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill.</p>
-    <p>For your safety, please abide by all company policies. We invite you to refrain from any activities that may lead to permanent injury or death. Any increase to insurance premiums as a result of such activities will be subtracted from your pay upon the conclusion of your current work order.</p>
-
-    <ul class="facts">
-      <li>Online co-op</li>
-      <li>1 to 8 players</li>
-      <li>Windows and Linux</li>
-      <li>Coming soon to Steam</li>
-    </ul>
-  </section>
+  <div class="steam-card">
+    <div class="steam-frame"><iframe src="https://store.steampowered.com/widget/4698400/?t=Please%20wishlist%20the%20game%20on%20Steam%20and%20share%20it%20with%20your%20friends%2C%20you%20have%20no%20idea%20how%20much%20it%20helps!%0A%0AFor%20your%20safety%2C%20please%20abide%20by%20all%20company%20policies." title="Hole Squad on Steam" width="646" height="190" loading="lazy"></iframe></div>
+  </div>
 
   <form class="signup" id="signup" data-relay="https://holesquad-signup.twilight-bread-e174.workers.dev/" novalidate>
     <label class="label" for="email">Sign up for news about upcoming playtests</label>
@@ -458,6 +447,18 @@ footer a { color: #b5aac4; }
     <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="status" role="status" aria-live="polite"></p>
   </form>
+
+  <section class="pitch" aria-label="About the game">
+    <p>You and up to 7 of your unpaid-est interns land on a deserted planet with a quota to fill.</p>
+    <p>For your safety, please abide by all company policies. We invite you to refrain from any activities that may lead to permanent injury or death. Any increase to insurance premiums as a result of such activities will be subtracted from your pay upon the conclusion of your current work order.</p>
+
+    <ul class="facts">
+      <li>Online co-op</li>
+      <li>1 to 8 players</li>
+      <li>Windows and Linux</li>
+      <li>Coming soon to Steam</li>
+    </ul>
+  </section>
 
   <nav aria-label="Hole Squad elsewhere">
     <ul class="socials">
