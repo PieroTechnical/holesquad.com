@@ -276,20 +276,29 @@ h1 img { width: 100%; height: auto; }
   color: var(--glow);
 }
 
-/* Steam draws a 167px box and hangs its wishlist bar 20px below it.
-   The card continues Steam's gradient behind the bar and frames it like the sign-up box. */
+/* Steam draws a 167px box and hangs its wishlist bar 20px below it, over a
+   transparent page. The frame goes around that box only, behind the bar. */
 .steam-card {
-  margin: 0 0 26px;
-  padding-bottom: 6px;
+  position: relative;
+  margin: 0 0 22px;
+  padding: 2px 2px 0;
+}
+.steam-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(167px * var(--s, 1) + 4px);
   background: linear-gradient(130deg, #3b4351, #282e39);
   border: 2px solid var(--ink);
   border-radius: 3px;
   box-shadow: 4px 4px 0 var(--ink);
-  overflow: hidden;
 }
 /* Below 646px Steam truncates the text, so the script renders it at 646px
    and scales it down to fit (--s). */
 .steam-frame {
+  position: relative;
   height: calc(190px * var(--s, 1));
   overflow: hidden;
 }
@@ -304,6 +313,7 @@ h1 img { width: 100%; height: auto; }
 
 /* Signup */
 .signup {
+  min-height: calc(167px * var(--s, 1) + 4px); /* as tall as the framed Steam box */
   background: var(--dusk);
   border: 2px solid var(--ink);
   border-radius: 3px;
@@ -471,10 +481,12 @@ footer a { color: #b5aac4; }
   hero.querySelector("[data-play]").addEventListener("click", play);
   video.addEventListener("ended", function () { hero.classList.remove("playing"); });
 
+  // --s scales the Steam widget, and the sign-up box matches its height.
   var steamCard = document.querySelector(".steam-card");
+  var content = document.querySelector(".content");
   new ResizeObserver(function (entries) {
     var width = entries[0].contentRect.width;
-    steamCard.style.setProperty("--s", Math.min(1, width / 646));
+    content.style.setProperty("--s", Math.min(1, width / 646));
   }).observe(steamCard);
 
   var form = document.getElementById("signup");
