@@ -48,7 +48,7 @@ export default {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         username: "holesquad.com",
-        content: "`" + email + "` · " + country,
+        content: "`" + email + "` | " + country,
         allowed_mentions: { parse: [] },
       }),
     });

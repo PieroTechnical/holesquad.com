@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2026-12-01"
 
 # Secret, set once with: wrangler secret put DISCORD_WEBHOOK
-# Optional KV namespace for rate limiting and duplicate checks:
-# [[kv_namespaces]]
-# binding = "SIGNUPS"
-# id = "<namespace id>"
+# KV namespace for rate limiting and duplicate checks:
+[[kv_namespaces]]
+binding = "SIGNUPS"
+id = "e41ef2764b7b4578b969ae107fb18431"
