@@ -428,6 +428,7 @@ footer a { color: #b5aac4; }
   /* Too little capsule for the buttons: stack them just below it. */
   .hero { padding-bottom: 116px; }
   .hero.playing { padding-bottom: 0; }
+  .hero.playing.vertical .stage { aspect-ratio: 9 / 16; width: min(100%, calc(100svh * 9 / 16)); }
   .cta { top: calc(100% + 12px); bottom: auto; left: 16px; right: 16px; gap: 8px; }
   .play, .wishlist { justify-content: center; padding: 9px 14px; font-size: 14px; }
   .wishlist { padding-block: 13px; }
@@ -524,7 +525,15 @@ footer a { color: #b5aac4; }
 (function () {
   var hero = document.getElementById("trailer");
   var video = document.getElementById("trailer-video");
+  // Phones held upright get the vertical cut.
+  var upright = window.matchMedia("(max-width: 760px) and (orientation: portrait)");
   function play() {
+    if (!hero.classList.contains("playing")) {
+      var vertical = upright.matches;
+      hero.classList.toggle("vertical", vertical);
+      var src = vertical ? "/assets/trailer-vertical.mp4" : "/assets/trailer.mp4";
+      if (video.getAttribute("src") !== src) video.setAttribute("src", src);
+    }
     hero.classList.add("playing");
     video.play();
   }

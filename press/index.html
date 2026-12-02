@@ -24,7 +24,6 @@
 <meta name="twitter:site" content="@HoleSquadGame">
 
 <link rel="preload" href="/assets/fonts/Quantico-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" as="image" href="/assets/keyart-1280.webp" imagesrcset="/assets/keyart-1280.webp 1280w, /assets/keyart-2400.webp 2400w" imagesizes="100vw">
 
 <script type="application/ld+json">
 {
@@ -123,33 +122,14 @@ img, video { display: block; max-width: 100%; height: auto; }
   letter-spacing: 0.06em;
 }
 
-/* Hero: the key art edge to edge, the logo and the one download over its dark lower edge. */
-.hero {
-  position: relative;
-  min-height: min(78vh, 62vw);
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  isolation: isolate;
+/* Header: back to the home page, then the logo and the one download. */
+.hero { padding-top: clamp(20px, 3vw, 32px); }
+.back {
+  display: block;
+  width: var(--column);
+  margin: 0 auto clamp(24px, 4vw, 40px);
 }
-.hero picture img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 35%;
-  animation: settle 1.8s cubic-bezier(.2, .7, .2, 1) both;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to top, var(--hole) 0%, rgba(28, 22, 41, .75) 22%, rgba(28, 22, 41, 0) 60%);
-}
-@keyframes settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+.back .button { padding: 9px 14px 9px 10px; }
 
 .hero-text {
   width: var(--column);
@@ -330,13 +310,12 @@ footer a { color: #b5aac4; }
 :focus-visible { outline: 3px solid var(--ore); outline-offset: 2px; }
 
 @media (max-width: 700px) {
-  .hero { min-height: 128vw; }
   .hero-text { grid-template-columns: 1fr; }
   .brand { grid-row: auto; width: min(64vw, 300px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero picture img, .hero-text { animation: none; }
+  .hero-text { animation: none; }
   .button, .tiles .plate, summary h2, summary::after { transition: none; }
 }
 </style>
@@ -344,10 +323,7 @@ footer a { color: #b5aac4; }
 <body>
 
 <header class="hero">
-  <picture>
-    <source type="image/webp" srcset="/assets/keyart-1280.webp 1280w, /assets/keyart-2400.webp 2400w" sizes="100vw">
-    <img src="/assets/keyart-1600.jpg" width="1600" height="900" alt="" fetchpriority="high">
-  </picture>
+  <nav class="back"><a class="button label" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Back</a></nav>
   <div class="hero-text">
     <a class="brand" href="/"><img src="/assets/logo.webp" width="800" height="422" alt="Hole Squad"></a>
     <h1>Press &amp; content creator kit</h1>
@@ -364,7 +340,7 @@ footer a { color: #b5aac4; }
     <summary><h2 id="trailer-title">Trailer</h2></summary>
     <video src="/assets/trailer.mp4" controls preload="none" playsinline poster="/assets/keyart-1600.jpg" width="1920" height="1080" aria-label="Hole Squad trailer"></video>
     <div class="actions">
-      <a class="button" href="/assets/trailer.mp4" download="hole-squad-trailer.mp4">Download the trailer <small>MP4, 23 MB</small></a>
+      <a class="button" href="/assets/trailer.mp4" download="hole-squad-trailer.mp4">Download the trailer <small>MP4, 24 MB</small></a>
     </div>
     </details>
   </section>
